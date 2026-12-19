@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:place-dataset-method:provider-output:v4",
+  "title": "Canonical provider place",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "canonical_provider_id",
+    "provider",
+    "source_provider_ids",
+    "source_releases",
+    "source_observations",
+    "name",
+    "longitude",
+    "latitude",
+    "place_confidence",
+    "locality",
+    "address",
+    "websites",
+    "phones",
+    "primary_tag_slug",
+    "tags"
+  ],
+  "properties": {
+    "canonical_provider_id": { "type": "string" },
+    "provider": { "enum": ["osm", "overture"] },
+    "source_provider_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_releases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "provider-input.schema.json"
+      }
+    },
+    "name": { "type": "string" },
+    "longitude": { "type": "number" },
+    "latitude": { "type": "number" },
+    "place_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "locality": { "type": "string" },
+    "address": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "websites": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "phones": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "primary_tag_slug": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "sources"],
+        "properties": {
+          "slug": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

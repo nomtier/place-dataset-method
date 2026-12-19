@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:place-dataset-method:provider-tag-alteration:v2",
+  "title": "Provider tag alteration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider_id", "place_confidence", "primary_tag_slug", "tags"],
+  "properties": {
+    "provider_id": {
+      "type": "string",
+      "pattern": "^(osm|overture):\\S(?:.*\\S)?$"
+    },
+    "place_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "primary_tag_slug": {
+      "type": ["string", "null"],
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "sources"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "osm:category",
+                "osm:cuisine",
+                "overture:basic",
+                "overture:category",
+                "overture:category_alt",
+                "overture:hierarchy",
+                "overture:name_recovery"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "place": {
+    "osm_default": 0.75,
+    "overture_default": 0.75
+  }
+}

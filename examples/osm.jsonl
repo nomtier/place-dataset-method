@@ -1,0 +1,2 @@
+{"address":{},"latitude":33.75002,"locality":"Atlanta","longitude":-84.38995,"name":"Seoul Garden Restaurant","osm_tags":{"amenity":"restaurant","cuisine":"korean"},"phones":["+1-555-0100"],"provider":"osm","provider_id":"node/100","source_release":"example-osm","websites":[]}
+{"address":{},"latitude":33.77,"locality":"Atlanta","longitude":-84.38,"name":"Midtown Sushi","osm_tags":{"amenity":"restaurant","cuisine":"sushi"},"phones":[],"provider":"osm","provider_id":"node/200","source_release":"example-osm","websites":[]}

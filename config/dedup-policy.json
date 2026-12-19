@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "release_alteration_mode": "inferred",
+  "candidate_radius_meters": 30.0,
+  "exact_identity_radius_meters": 1.0,
+  "exact_identity_distance_tolerance_meters": 0.01,
+  "cross_source_shared_token_minimum": 2,
+  "cross_source_substring_match": true,
+  "cross_source_minimum_substring_length": 5,
+  "same_source_requires_exact_normalized_name": true,
+  "reject_conflicting_localities": true,
+  "keeper_source_priority": [
+    "overture",
+    "osm"
+  ]
+}

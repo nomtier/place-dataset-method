@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "osm": {
+    "eligible_amenity_values": [
+      "bar",
+      "biergarten",
+      "cafe",
+      "fast_food",
+      "food_court",
+      "ice_cream",
+      "pub",
+      "restaurant"
+    ],
+    "eligible_shop_values": [
+      "bakery",
+      "coffee",
+      "confectionery",
+      "deli",
+      "pastry",
+      "tea"
+    ],
+    "require_name": true
+  },
+  "overture": {
+    "excluded_operating_statuses": [
+      "permanently_closed"
+    ],
+    "food_taxonomy_root": "food_and_drink",
+    "require_name": true,
+    "uncategorized_food_fallback_category": "restaurant",
+    "uncategorized_food_name_pattern": "(restaurant|cuisine|eatery|taqueria|trattoria|osteria|ristorante|brasserie|izakaya|cantina|bistro|steakhouse|pizzeria|pizza|sushi|sashimi|omakase|hibachi|teriyaki|yakitori|ramen|udon|soba|donburi|bibimbap|bulgogi|poke|dim sum|sichuan|szechuan|pho|banh mi|noodle|dumpling|wonton|biryani|tandoori|curry|kebab|kabob|shawarma|falafel|hummus|gyro|taco|burrito|quesadilla|enchilada|tamale|empanada|arepa|pupusa|ceviche|churro|tapas|paella|gelato|creamery|ice cream|smoothie|juice bar|boba|bubble tea|coffee|espresso|cafe|patisserie|panaderia|bakery|bakeshop|creperie|crepe|waffle|pancake|donut|doughnut|bagel|deli|hoagie|sandwich|burger|wings|bbq|barbecue|grill|smokehouse|seafood|oyster|sushi bar|noodle bar|kitchen|diner|cafeteria|buffet|teahouse|tea house|gastropub|brewpub|taproom|pho )"
+  }
+}

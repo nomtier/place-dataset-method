@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:place-dataset-method:provider-release-spec:v1",
+  "title": "Provider release specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "release_id",
+    "mode",
+    "coverage",
+    "sources",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "release_id": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+    "mode": { "enum": ["fixture", "publication"] },
+    "coverage": { "type": "object", "minProperties": 1 },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["osm", "overture"],
+      "properties": {
+        "osm": { "$ref": "#/$defs/source" },
+        "overture": { "$ref": "#/$defs/source" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "source_uri",
+        "raw_sha256",
+        "canonical_sha256",
+        "license",
+        "attribution"
+      ],
+      "properties": {
+        "release_id": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+        "source_uri": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+        "raw_sha256": { "$ref": "#/$defs/sha256" },
+        "canonical_sha256": { "$ref": "#/$defs/sha256" },
+        "license": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+        "attribution": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "path", "sha256"],
+      "properties": {
+        "role": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+        "path": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

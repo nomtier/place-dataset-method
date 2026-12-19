@@ -1,0 +1,3 @@
+# Exact direct dependencies for canonical OSM and Overture source adaptation.
+duckdb==1.5.5
+osmium==4.3.1
